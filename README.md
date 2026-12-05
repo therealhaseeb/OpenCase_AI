@@ -2,34 +2,6 @@
 
 OpenCase-AI is a shared email workspace for support teams. It connects a Gmail or Microsoft Outlook mailbox, classifies incoming requests, routes conversations, and prepares replies grounded in workspace knowledge and connected business data. Operators can review the evidence, edit the reply, and approve delivery from the original mailbox.
 
-**Deployment status.** The app runs in local Docker. A representative pilot still needs live mailbox and business-provider validation, model quality and capacity checks, and deployment-specific privacy and operational review. See the [implementation roadmap](docs/implementation-roadmap.md).
-
-- [Start locally](#start-locally)
-- [Work a conversation](#work-a-conversation)
-- [Product capabilities](#product-capabilities)
-- [Operate the deployment](#operate-the-deployment)
-- [Reference guides](#reference-guides)
-
-## Start locally
-
-You need Docker with Compose and OAuth credentials for the mailbox provider you plan to connect. Configure those credentials in `.env` using the [Gmail setup guide](docs/gmail-integration.md) or [Microsoft Outlook setup guide](docs/microsoft-integration.md). Keep generated secrets and provider credentials out of version control.
-
-On Windows, initialize `.env`, add your provider settings, then start the stack from the repository root.
-
-```powershell
-.\scripts\init-local-env.ps1
-# Configure the provider in .env before starting.
-.\scripts\start-stack.ps1
-```
-
-On Linux, initialize `.env` from [the example](.env.example), supply independent application secrets and provider settings, then run `bash scripts/start-stack.sh`. Pull the runtime image first if it is missing, or build it locally with the development overlay.
-
-```bash
-docker compose -f compose.yaml -f compose.dev.yaml --profile qwen up -d --build
-```
-
-Open [the workspace](http://localhost:8000) and check [API readiness](http://localhost:8000/ready). Before generating replies or indexing knowledge, wait for the Ollama model jobs to finish. Local Compose defaults to Qwen3 4B for drafting and `nomic-embed-text` for embeddings. Ridge classification runs on CPU. Keep the embedding model consistent with the indexed data, or re-index when switching models.
-
 ## Work a conversation
 
 1. **Create or join a workspace.** Create an email-and-password platform account, verify it, and create a named workspace or accept an invitation. The same account can switch among its workspaces.
