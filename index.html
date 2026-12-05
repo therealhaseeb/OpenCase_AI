@@ -1,1037 +1,254 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1425">
-  <meta name="description" content="OpenCaseAI is building AI-powered customer operations through intelligent email classification, routing and workflow automation. Founded in Berlin by Haseeb Zahid.">
-  <meta name="author" content="Haseeb Zahid">
-  <meta name="robots" content="index, follow">
-
-  <title>OpenCaseAI | Intelligent Customer Operations</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OpenCase-AI is a shared support inbox for Gmail and Outlook, with intent routing and evidence-backed replies your team reviews before sending.">
+  <title>OpenCase-AI | Shared email workspace for support teams</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0b1425;
-      --surface: #111e32;
-      --surface2: #15243a;
-      --border: #263750;
-      --text: #edf4ff;
-      --muted: #9baec5;
-      --cyan: #55d6e8;
-      --blue: #648cff;
-      --max: 1100px;
-      --header-height: 76px;
+      --background: #101318;
+      --panel: #181d24;
+      --line: #323a44;
+      --text: #f3f5f4;
+      --muted: #b7c0c9;
+      --accent: #c9fb87;
+      font: 16px/1.6 "Segoe UI", system-ui, sans-serif;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--header-height) + 20px);
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      line-height: 1.65;
-    }
-
-    body, button, a {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--cyan);
-      outline-offset: 4px;
-    }
-
-    .container {
-      max-width: var(--max);
-      margin: auto;
-      padding: 0 28px;
-    }
-
-    /* Sticky navigation */
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      height: var(--header-height);
-      background: rgba(11, 20, 37, .84);
-      border-bottom: 1px solid rgba(255,255,255,.07);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      transition: background .25s, box-shadow .25s;
-    }
-
-    .site-header.scrolled {
-      background: rgba(8, 16, 30, .96);
-      box-shadow: 0 8px 30px rgba(0,0,0,.22);
-      border-bottom-color: var(--border);
-    }
-
-    .nav-container {
-      max-width: var(--max);
-      height: 100%;
-      margin: auto;
-      padding: 0 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 23px;
-      font-weight: 700;
-      letter-spacing: -1px;
-      white-space: nowrap;
-    }
-
-    .logo span {
-      color: var(--cyan);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 27px;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .nav-links a {
-      transition: color .2s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--cyan);
-    }
-
-    .nav-cta {
-      color: #071321 !important;
-      background: var(--cyan);
-      padding: 9px 16px;
-      border-radius: 6px;
-    }
-
-    .nav-cta:hover {
-      background: #8be8f3;
-    }
-
-    .menu-toggle {
-      display: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 7px;
-      padding: 8px 12px;
-      font-size: 20px;
-      cursor: pointer;
-    }
-
-    /* Hero */
-
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--text); background: var(--background); }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 { line-height: 1.03; letter-spacing: -.055em; }
+    h1 { font-size: clamp(2.9rem, 6vw, 5.6rem); font-weight: 720; }
+    h2 { font-size: clamp(2.2rem, 4vw, 3.6rem); }
+    h3 { font-size: 1.18rem; }
+    .wrap { width: min(1180px, calc(100% - 3rem)); margin-inline: auto; }
+    .bar, nav, .actions, .status, footer { display: flex; align-items: center; gap: 1rem; }
+    .bar, footer { justify-content: space-between; }
+    header { border-bottom: 1px solid var(--line); }
+    .bar { min-height: 76px; }
+    .brand { display: inline-flex; gap: .65rem; align-items: center; font-weight: 750; text-decoration: none; }
+    .brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 8px; background: var(--accent); color: #172019; }
+    nav a:not(.button), .secondary { color: var(--muted); text-decoration: none; }
+    nav a:not(.button):hover, .secondary:hover { color: var(--text); }
+    .button { display: inline-block; padding: .65rem 1rem; border-radius: 8px; font-weight: 700; text-decoration: none; color: #182017; background: var(--accent); }
+    .button:hover { background: #e0ffb3; }
     .hero {
-      padding: 85px 0 65px;
-      position: relative;
-      overflow: hidden;
+      padding: clamp(4rem, 9vw, 8rem) 0;
+      background: radial-gradient(ellipse at 82% 50%, #25352a 0%, transparent 52%);
     }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 500px;
-      height: 400px;
-      right: -130px;
-      top: 0;
-      background: radial-gradient(ellipse, rgba(67,133,235,.17), transparent 70%);
-      pointer-events: none;
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+    .eyebrow, .step { color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    .hero h1 { margin-top: 1rem; }
+    .hero h1 span { color: var(--accent); }
+    .intro, .card p, footer, figcaption { color: var(--muted); }
+    .intro { max-width: 46ch; margin-top: 1.3rem; font-size: 1.15rem; }
+    .actions { margin-top: 1.6rem; flex-wrap: wrap; }
+    figure { min-width: 0; margin: 0; }
+    .preview { overflow: hidden; border: 1px solid #48564e; border-radius: 17px; background: var(--panel); box-shadow: 0 24px 70px #080b0acc; }
+    .preview-header { padding: .75rem 1rem; border-bottom: 1px solid var(--line); background: #202730; color: var(--muted); font-size: .88rem; }
+    .preview-body { padding: clamp(1rem, 3vw, 1.65rem); }
+    .status { flex-wrap: wrap; gap: .4rem; margin: .55rem 0 1rem; }
+    .status span { padding: .15rem .55rem; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); font-size: .78rem; }
+    .status span:last-child { color: var(--accent); border-color: #4b6044; }
+    .message { color: var(--muted); font-size: .92rem; }
+    .draft { margin-top: 1rem; padding: .9rem; border: 1px solid var(--line); border-radius: 9px; background: #11171c; font-size: .92rem; }
+    .draft p { margin-top: .35rem; }
+    .draft small { display: block; margin-top: .65rem; color: var(--accent); }
+    figcaption { margin-top: .6rem; font-size: .78rem; }
+    .section { padding: 4rem 0; border-top: 1px solid var(--line); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.7rem; }
+    .card { padding: 1.4rem; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+    .card h3 { margin: .45rem 0; }
+    .feature-grid { grid-template-columns: repeat(2, 1fr); }
+    .card ul { margin: .8rem 0 0; padding-left: 1.15rem; color: var(--muted); }
+    .card li + li { margin-top: .55rem; }
+    .card li::marker { color: var(--accent); }
+    .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.7rem; }
+    .card .plan-price { color: var(--accent); font-size: 1.7rem; font-weight: 700; }
+    .plan-note { margin-top: 1rem; max-width: 76ch; color: var(--muted); }
+    .closing { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    footer { border-top: 1px solid var(--line); padding-block: 1.3rem; font-size: .9rem; }
+    @media (max-width: 760px) {
+      .hero-grid, .grid { grid-template-columns: 1fr; }
+      .plans { grid-template-columns: repeat(2, 1fr); }
+      .section { padding-block: 3rem; }
     }
-
-    .eyebrow {
-      color: var(--cyan);
-      text-transform: uppercase;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 2px;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      line-height: 1.2;
-      letter-spacing: -1px;
-    }
-
-    h1 {
-      font-size: clamp(42px, 6vw, 66px);
-      max-width: 780px;
-      margin: 20px 0;
-    }
-
-    .gradient {
-      background: linear-gradient(100deg, var(--cyan), #8ba9ff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-description {
-      color: var(--muted);
-      font-size: 18px;
-      max-width: 680px;
-      margin-bottom: 30px;
-    }
-
-    .button {
-      display: inline-block;
-      background: var(--cyan);
-      color: #071321;
-      font-weight: 700;
-      padding: 12px 23px;
-      border-radius: 7px;
-      font-size: 14px;
-      transition: .2s;
-    }
-
-    .button:hover {
-      background: #8be8f3;
-      transform: translateY(-2px);
-    }
-
-    .secondary {
-      color: var(--text);
-      border: 1px solid var(--border);
-      background: transparent;
-      margin-left: 10px;
-    }
-
-    .secondary:hover {
-      background: var(--surface);
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-      margin-top: 55px;
-    }
-
-    .stat {
-      padding: 19px;
-      background: rgba(255,255,255,.025);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 15px;
-      color: var(--cyan);
-      margin-bottom: 4px;
-    }
-
-    .stat span {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    /* Sections */
-
-    section {
-      padding: 55px 0;
-      scroll-margin-top: calc(var(--header-height) + 15px);
-    }
-
-    .section-heading {
-      max-width: 680px;
-      margin-bottom: 28px;
-    }
-
-    .section-heading h2 {
-      font-size: 34px;
-      margin: 10px 0;
-    }
-
-    .section-heading p,
-    .muted {
-      color: var(--muted);
-    }
-
-    .problem {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 25px;
-      border-radius: 12px;
-      transition: border-color .2s, transform .2s;
-    }
-
-    .card:hover {
-      border-color: #42617f;
-      transform: translateY(-3px);
-    }
-
-    .card h3 {
-      font-size: 19px;
-      margin: 12px 0 8px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 0;
-    }
-
-    .card-icon {
-      color: var(--cyan);
-      font-size: 22px;
-      font-weight: 700;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .workflow {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-
-    .step {
-      padding: 20px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-
-    .step-number {
-      color: var(--cyan);
-      font-family: 'Space Grotesk';
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .step h3 {
-      font-size: 17px;
-    }
-
-    .step p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    /* Architecture */
-
-    .architecture {
-      padding: 26px;
-      background: linear-gradient(120deg, #12233a, #152b43);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    .architecture-flow {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 25px 0;
-    }
-
-    .architecture-flow span {
-      background: #203852;
-      border: 1px solid #35516d;
-      border-radius: 7px;
-      padding: 12px 15px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .architecture-flow b {
-      color: var(--cyan);
-    }
-
-    .architecture-note {
-      color: var(--muted);
-      font-size: 13px;
-      text-align: center;
-    }
-
-    .technology {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .tech {
-      padding: 9px 15px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      font-size: 13px;
-      color: #c7d8ee;
-    }
-
-    /* Founder */
-
-    .founder {
-      display: grid;
-      grid-template-columns: 190px 1fr;
-      gap: 30px;
-      align-items: start;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 30px;
-      border-radius: 14px;
-    }
-
-    .avatar {
-      width: 150px;
-      height: 150px;
-      border-radius: 15px;
-      background: linear-gradient(140deg, #1c4563, #263d71);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Space Grotesk';
-      font-size: 43px;
-      font-weight: 700;
-      color: var(--cyan);
-    }
-
-    .founder h3 {
-      font-size: 25px;
-      margin: 0;
-    }
-
-    .founder-role {
-      color: var(--cyan);
-      font-size: 14px;
-      margin-top: 5px;
-    }
-
-    .founder p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .experience {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    .experience span {
-      background: #1b3048;
-      color: #c7d8ee;
-      border-radius: 5px;
-      padding: 6px 10px;
-      font-size: 12px;
-    }
-
-    /* Roadmap */
-
-    .roadmap {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .roadmap-item {
-      border-left: 2px solid var(--cyan);
-      padding: 5px 0 5px 18px;
-    }
-
-    .roadmap-item h3 {
-      font-size: 17px;
-    }
-
-    .roadmap-item p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    /* CTA and footer */
-
-    .cta {
-      text-align: center;
-      background: linear-gradient(120deg, #142b43, #14213b);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 45px 25px;
-      margin: 35px 0;
-    }
-
-    .cta h2 {
-      font-size: 32px;
-    }
-
-    .cta p {
-      color: var(--muted);
-      max-width: 580px;
-      margin: 15px auto 24px;
-    }
-
-    footer {
-      padding: 25px 0;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .footer-content {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-
-    /* Responsive navigation */
-
-    @media(max-width: 750px) {
-      .nav-container {
-        padding: 0 20px;
-      }
-
-      .menu-toggle {
-        display: block;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: var(--header-height);
-        left: 0;
-        right: 0;
-        background: #101d31;
-        border-bottom: 1px solid var(--border);
-        padding: 16px 24px 22px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .nav-links a {
-        padding: 12px 0;
-      }
-
-      .nav-cta {
-        text-align: center;
-        margin-top: 8px;
-      }
-
-      .stats,
-      .grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .workflow {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .founder {
-        grid-template-columns: 1fr;
-      }
-
-      .problem {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media(max-width: 480px) {
-      .container {
-        padding: 0 18px;
-      }
-
-      .nav-container {
-        padding: 0 18px;
-      }
-
-      .stats,
-      .grid,
-      .workflow,
-      .roadmap {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding-top: 55px;
-      }
-
-      .secondary {
-        margin: 10px 0 0;
-      }
-
-      .section-heading h2 {
-        font-size: 29px;
-      }
-
-      .architecture {
-        padding: 18px;
-      }
-
-      .architecture-flow {
-        flex-direction: column;
-      }
-
-      .architecture-flow b {
-        transform: rotate(90deg);
-      }
-    }
-
-    @media(prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *, *::before, *::after {
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-      }
+    @media (max-width: 540px) {
+      .wrap { width: calc(100% - 2rem); }
+      nav a:not(.button) { display: none; }
+      .closing { align-items: flex-start; flex-direction: column; }
     }
   </style>
 </head>
-
 <body>
-
-<header class="site-header" id="siteHeader">
-  <nav class="nav-container" aria-label="Main navigation">
-    <a href="#" class="logo" aria-label="OpenCaseAI home">
-      OpenCase<span>AI</span>
-    </a>
-
-    <button
-      class="menu-toggle"
-      id="menuToggle"
-      type="button"
-      aria-label="Open navigation menu"
-      aria-expanded="false"
-      aria-controls="navLinks">
-      ☰
-    </button>
-
-    <div class="nav-links" id="navLinks">
-      <a href="#product">Product</a>
-      <a href="#technology">Technology</a>
-      <a href="#founder">Founder</a>
-      <a href="#contact" class="nav-cta">Contact</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">✉</span>OpenCase-AI</a>
+      <nav aria-label="Main navigation">
+        <a href="#workflow">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#plans">Plans</a>
+        <a class="button" href="./">Open workspace</a>
+      </nav>
     </div>
-  </nav>
-</header>
-
-<div class="container">
-
-<main>
-
-<section class="hero">
-  <div class="eyebrow">Building from Berlin, Germany</div>
-
-  <h1>
-    Customer operations,<br>
-    made <span class="gradient">intelligent.</span>
-  </h1>
-
-  <p class="hero-description">
-    OpenCaseAI is building an AI-powered customer operations
-    platform that transforms incoming customer emails into
-    structured, intelligent and actionable workflows.
-  </p>
-
-  <a class="button" href="#product">Explore the product</a>
-  <a class="button secondary" href="mailto:zahidhaseeb46@gmail.com">Get in touch</a>
-
-  <div class="stats">
-    <div class="stat">
-      <strong>AI-native</strong>
-      <span>Intelligent email processing</span>
-    </div>
-    <div class="stat">
-      <strong>Multilingual</strong>
-      <span>Designed for European businesses</span>
-    </div>
-    <div class="stat">
-      <strong>Early-stage MVP</strong>
-      <span>Independently developed in Berlin</span>
-    </div>
-  </div>
-</section>
-
-<section id="product">
-  <div class="section-heading">
-    <div class="eyebrow">The opportunity</div>
-    <h2>Customer support is still too manual.</h2>
-    <p>
-      E-commerce businesses receive thousands of messages
-      involving orders, returns, delivery issues and general
-      enquiries. Teams spend valuable time reading, classifying,
-      prioritising and forwarding these requests.
-    </p>
-  </div>
-
-  <div class="problem">
-    <div class="card">
-      <div class="card-icon">01</div>
-      <h3>The challenge</h3>
-      <p>
-        High email volumes, repetitive requests, inconsistent
-        categorisation and manual routing create operational
-        overhead and slower customer response times.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">02</div>
-      <h3>The approach</h3>
-      <p>
-        Apply AI to understand incoming messages, identify
-        customer intent, assign structured categories and
-        route requests into appropriate workflows.
-      </p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="section-heading">
-    <div class="eyebrow">Product capabilities</div>
-    <h2>From unstructured emails to structured operations.</h2>
-    <p>
-      OpenCaseAI is being developed around a modular,
-      asynchronous architecture.
-    </p>
-  </div>
-
-  <div class="grid">
-    <div class="card">
-      <div class="card-icon">01</div>
-      <h3>Intent classification</h3>
-      <p>Identify the purpose of incoming customer emails, including order enquiries, returns and general queries.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">02</div>
-      <h3>Intelligent routing</h3>
-      <p>Translate classification results into structured routing decisions and appropriate processing paths.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">03</div>
-      <h3>Workflow orchestration</h3>
-      <p>Coordinate asynchronous processing, retries and reliable execution of email workflows.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">04</div>
-      <h3>Multilingual AI</h3>
-      <p>Explore multilingual models for customer communication across different European markets.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">05</div>
-      <h3>Human oversight</h3>
-      <p>Build towards confidence-aware processing and escalation of uncertain or complex requests.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">06</div>
-      <h3>Operational reliability</h3>
-      <p>Design for deduplication, traceability, tenant isolation and observable processing pipelines.</p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="section-heading">
-    <div class="eyebrow">How it works</div>
-    <h2>A modular AI processing pipeline.</h2>
-    <p>
-      The initial product focuses on email ingestion,
-      classification and routing, with room to extend
-      into more advanced customer operations.
-    </p>
-  </div>
-
-  <div class="workflow">
-    <div class="step">
-      <div class="step-number">STEP 01</div>
-      <h3>Ingestion</h3>
-      <p>Receive incoming messages through email integrations.</p>
-    </div>
-
-    <div class="step">
-      <div class="step-number">STEP 02</div>
-      <h3>Understanding</h3>
-      <p>Extract relevant information and classify customer intent.</p>
-    </div>
-
-    <div class="step">
-      <div class="step-number">STEP 03</div>
-      <h3>Decision</h3>
-      <p>Determine the appropriate category and routing destination.</p>
-    </div>
-
-    <div class="step">
-      <div class="step-number">STEP 04</div>
-      <h3>Processing</h3>
-      <p>Execute the corresponding workflow with reliable processing.</p>
-    </div>
-  </div>
-</section>
-
-<section id="technology">
-  <div class="section-heading">
-    <div class="eyebrow">Engineering foundation</div>
-    <h2>Built for practical AI deployment.</h2>
-    <p>
-      The architecture prioritises modularity, reliability,
-      observability and cost-efficient AI inference.
-    </p>
-  </div>
-
-  <div class="architecture">
-    <div class="architecture-flow">
-      <span>Email Sources</span>
-      <b>→</b>
-      <span>FastAPI</span>
-      <b>→</b>
-      <span>AI Classification</span>
-      <b>→</b>
-      <span>Workflow Routing</span>
-    </div>
-
-    <p class="architecture-note">
-      PostgreSQL-backed processing, asynchronous workers,
-      retry handling and tenant-aware application architecture.
-    </p>
-  </div>
-
-  <h3 style="margin-top:30px">Technology stack</h3>
-
-  <div class="technology">
-    <span class="tech">Python</span>
-    <span class="tech">FastAPI</span>
-    <span class="tech">PostgreSQL</span>
-    <span class="tech">LangGraph</span>
-    <span class="tech">LLMs</span>
-    <span class="tech">Hugging Face</span>
-    <span class="tech">Docker</span>
-    <span class="tech">Google Workspace API</span>
-  </div>
-</section>
-
-<section id="founder">
-  <div class="section-heading">
-    <div class="eyebrow">The founder</div>
-    <h2>Built by an engineer working at the intersection of AI and business.</h2>
-  </div>
-
-  <div class="founder">
-    <div class="avatar" aria-label="Haseeb Zahid initials">HZ</div>
-
-    <div>
-      <h3>Haseeb Zahid</h3>
-      <div class="founder-role">Founder & AI Engineer · Berlin, Germany</div>
-
-      <p>
-        Haseeb is a Senior AI Engineer and Data Scientist with
-        over eight years of experience building machine learning
-        systems, AI applications and data-driven products.
-      </p>
-
-      <p>
-        His professional experience includes developing
-        enterprise AI solutions for WPP and Electronic Arts,
-        including agentic workflows, retrieval-augmented
-        generation systems, LLM applications and cloud-native
-        machine learning infrastructure.
-      </p>
-
-      <p>
-        He has worked with production LLM serving, open-weight
-        models, GPU inference, retrieval pipelines and
-        distributed application architectures. OpenCaseAI is his
-        independent initiative to bring practical AI automation
-        to European businesses.
-      </p>
-
-      <div class="experience">
-        <span>8+ years in AI & ML</span>
-        <span>Agentic AI</span>
-        <span>LLM Engineering</span>
-        <span>RAG Systems</span>
-        <span>Cloud Architecture</span>
-        <span>Python</span>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Shared inbox for Gmail and Outlook</p>
+          <h1 id="headline">Support replies <span>backed by evidence.</span></h1>
+          <p class="intro">Route incoming requests, draft replies from your team’s knowledge and business data, and give agents the final say before sending.</p>
+          <div class="actions">
+            <a class="button" href="./">Open workspace</a>
+            <a class="secondary" href="#features">Explore features ↓</a>
+          </div>
+        </div>
+        <figure>
+          <div class="preview">
+            <div class="preview-header">Support inbox / Reply review</div>
+            <div class="preview-body">
+              <h3>Where is my order?</h3>
+              <div class="status"><span>Order status</span><span>Awaiting approval</span></div>
+              <p class="message">Hi, could you check whether order #10482 has shipped?</p>
+              <div class="draft">
+                <strong>Draft reply</strong>
+                <p>Hi Sam, order #10482 has shipped. You can follow its progress using the tracking link in your shipping confirmation.</p>
+                <small>✓ Evidence · Order lookup #10482</small>
+              </div>
+            </div>
+          </div>
+          <figcaption>Example conversation and draft</figcaption>
+        </figure>
       </div>
-
-      <p>
-        <a href="mailto:zahidhaseeb46@gmail.com">Contact Haseeb</a>
-      </p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="section-heading">
-    <div class="eyebrow">Product direction</div>
-    <h2>Building towards autonomous customer operations.</h2>
-    <p>
-      The longer-term vision extends beyond email classification
-      into intelligent, end-to-end customer support workflows.
-    </p>
-  </div>
-
-  <div class="roadmap">
-    <div class="roadmap-item">
-      <h3>01. Core email automation</h3>
-      <p>Reliable email ingestion, classification, routing, deduplication and asynchronous processing.</p>
-    </div>
-
-    <div class="roadmap-item">
-      <h3>02. Intelligent case management</h3>
-      <p>Structured customer cases, contextual understanding and more advanced workflow orchestration.</p>
-    </div>
-
-    <div class="roadmap-item">
-      <h3>03. AI-assisted resolution</h3>
-      <p>Context-aware response assistance, knowledge retrieval and human-in-the-loop decision-making.</p>
-    </div>
-
-    <div class="roadmap-item">
-      <h3>04. Multichannel operations</h3>
-      <p>Explore extending intelligent workflows across additional customer communication channels.</p>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="cta">
-    <div class="eyebrow">Collaboration & partnerships</div>
-    <h2>Building the next generation of customer operations.</h2>
-    <p>
-      OpenCaseAI is an early-stage project based in Berlin.
-      We are interested in connecting with AI infrastructure
-      providers, technology partners and European businesses
-      interested in exploring practical AI automation.
-    </p>
-
-    <a class="button" href="mailto:zahidhaseeb46@gmail.com">
-      Get in touch
-    </a>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="footer-content">
-    <span>© 2026 OpenCaseAI. Independently developed in Berlin.</span>
-    <span>Founded by Haseeb Zahid</span>
-  </div>
-</footer>
-
-</div>
-
-<script>
-  // Scroll-aware sticky header
-  const header = document.getElementById('siteHeader');
-
-  function updateHeader() {
-    header.classList.toggle('scrolled', window.scrollY > 15);
-  }
-
-  updateHeader();
-  window.addEventListener('scroll', updateHeader, { passive: true });
-
-  // Mobile navigation
-  const menuToggle = document.getElementById('menuToggle');
-  const navLinks = document.getElementById('navLinks');
-
-  function closeMenu() {
-    navLinks.classList.remove('open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Open navigation menu');
-    menuToggle.textContent = '☰';
-  }
-
-  menuToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
-
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-    menuToggle.setAttribute(
-      'aria-label',
-      isOpen ? 'Close navigation menu' : 'Open navigation menu'
-    );
-    menuToggle.textContent = isOpen ? '✕' : '☰';
-  });
-
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', closeMenu);
-  });
-
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeMenu();
-  });
-
-  // Highlight active navigation section
-  const sections = document.querySelectorAll('main section[id]');
-  const navItems = navLinks.querySelectorAll('a[href^="#"]');
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          navItems.forEach(link => {
-            const active = link.getAttribute('href') === '#' + entry.target.id;
-
-            if (active) {
-              link.classList.add('active');
-            } else {
-              link.classList.remove('active');
-            }
-          });
-        }
-      });
-    }, {
-      rootMargin: '-20% 0px -65% 0px'
-    });
-
-    sections.forEach(section => observer.observe(section));
-  }
-</script>
-
+    </section>
+    <section class="section" id="workflow" aria-labelledby="workflow-title">
+      <div class="wrap">
+        <h2 id="workflow-title">From inbox to approved reply</h2>
+        <div class="grid">
+          <article class="card">
+            <p class="step">01 / Connect</p>
+            <h3>Bring your support mailbox</h3>
+            <p>Connect Gmail or Microsoft Outlook. Assign conversations, set priorities, and leave internal notes in one workspace.</p>
+          </article>
+          <article class="card">
+            <p class="step">02 / Route</p>
+            <h3>Send requests to the right team</h3>
+            <p>Classify incoming mail by intent and apply workspace routing rules. Review ambiguous requests before they move forward.</p>
+          </article>
+          <article class="card">
+            <p class="step">03 / Review</p>
+            <h3>Check the draft and send</h3>
+            <p>Inspect sources from workspace policies and connected business data, edit the draft, and approve a threaded reply from the original mailbox.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 id="features-title">Everything in the workspace</h2>
+        <div class="grid feature-grid">
+          <article class="card">
+            <h3>Connected mailboxes and team inbox</h3>
+            <ul>
+              <li>Connect Gmail or Microsoft Outlook through mailbox OAuth. Sync new messages from connection time and use a subject keyword to control full-body processing and classification.</li>
+              <li>Search and filter the inbox by status, open message details, and see attachment metadata. Attachment files stay with the mailbox provider.</li>
+              <li>Assign conversations, move them between Support and Billing, set priorities and SLA due dates, leave internal notes, and record resolutions or handoffs.</li>
+              <li>Reply locks and revision checks help prevent competing edits.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Intent classification and routing</h3>
+            <ul>
+              <li>Classify clear requests into 16 intents with Ridge. Send ambiguous messages to intent review. Owners and Admins can correct an intent before delivery starts to reapply routing and replace an obsolete unsent draft.</li>
+              <li>Order mailbox rules by priority and match on finalized intent, sender, sender domain, or subject. Preview the winning rule, assignment, SLA, and workflow steps with a dry run. Workspace intent rules provide a fallback.</li>
+              <li>Background workflows can assign conversations, fetch tracking information, and queue a draft once per message or conversation. Workflow drafts require approval.</li>
+              <li>Refund and return reviews surface transaction facts, policy evidence, and missing information.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Evidence-backed drafting and templates</h3>
+            <ul>
+              <li>Draft with Qwen using conversation history, retrieved documents, and validated business lookups. Set workspace tone, signature, and evidence policy.</li>
+              <li>Check individual claims and material promises against sources. Require workspace evidence to block drafts supported only by the email or conversation history.</li>
+              <li>Owners and Admins can approve versioned acknowledgement and missing-order-number templates. Eligible messages can use a template without running the drafting model and still go through Reply review.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Workspace knowledge</h3>
+            <ul>
+              <li>Index notes, public HTTPS pages, and text-based PDF, TXT, or Markdown documents. PostgreSQL with pgvector stores the source hierarchy and embeddings.</li>
+              <li>Share sources with the workspace or keep them private to their creator. Archive sources to exclude them from normal retrieval.</li>
+              <li>Review model-suggested knowledge before publishing it.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Reply review, delivery, and quality</h3>
+            <ul>
+              <li>Edit a draft, rerun its evidence check, supply a confirmed fact and regenerate, or reject it. Approve &amp; send queues the exact checked text as a threaded reply from the original mailbox.</li>
+              <li>Approval and dispatch check for synced thread changes. Stale drafts return for regeneration. Use Check Sent to reconcile uncertain delivery before retrying.</li>
+              <li>Review draft and approval history, score samples of routine and higher-risk drafts, and track edits, sends, rejections, resolutions, and handoffs.</li>
+              <li>The initial pilot uses manual approval. Optional per-mailbox automatic sending applies to eligible new drafts under score, evidence, and delivery safeguards.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Business API integrations</h3>
+            <ul>
+              <li>Connect a public HTTPS JSON API using a base URL, a fixed lookup path, and optional bearer credentials. Use validated read-only lookup results as draft evidence.</li>
+              <li>Retrieve saved lookup responses up to 64 KB through the workspace API. Results expire after 30 days.</li>
+              <li>Configured write actions go to an approval queue. Owners and Admins can verify uncertain outcomes with the provider and record an audited outcome and reference. Confirmed non-execution can trigger a new request for approval.</li>
+              <li>Validate the selected provider’s live responses and recovery behavior during the pilot.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Accounts and workspace access</h3>
+            <ul>
+              <li>Sign in with a verified OpenCase-AI account and switch among workspaces. Owners can connect mailboxes. Team invitations are email-bound and expire after seven days.</li>
+              <li>Assign Owner, Admin, Agent, or read-only Viewer access. Limit Agents and Viewers to selected intent classes.</li>
+              <li>Workspace isolation covers messages, knowledge, queues, integrations, and billing data. Session revocation, CSRF checks, rate limits, daily processing quotas, and redacted audit events support administration.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Administration and data controls</h3>
+            <ul>
+              <li>Separately authorized Superusers manage workspaces, membership, model runtime settings, workspace suspension, and queues.</li>
+              <li>Workspace owners can export their data or delete their workspace.</li>
+              <li>Operators can check service health and readiness, preview retention cleanup, and monitor the deployment with the optional Prometheus profile.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="plans" aria-labelledby="plans-title">
+      <div class="wrap">
+        <h2 id="plans-title">Draft allowances and billing</h2>
+        <div class="plans">
+          <article class="card"><h3>Pilot</h3><p class="plan-price">100 drafts</p><p>30-day trial</p></article>
+          <article class="card"><h3>Starter</h3><p class="plan-price">€99</p><p>500 drafts per month</p></article>
+          <article class="card"><h3>Growth</h3><p class="plan-price">€199</p><p>2,000 drafts per month</p></article>
+          <article class="card"><h3>Scale</h3><p class="plan-price">€299</p><p>8,000 drafts per month</p></article>
+        </div>
+        <p class="plan-note">Draft allowances are shared across the workspace. Paid allowances reset on UTC calendar months. Successful drafts and regenerations count toward usage. Edits, failed attempts, evidence rechecks, and sends leave the allowance untouched. Reply review shows usage and the reset date.</p>
+        <p class="plan-note">Invoices are issued manually at an editable price. A Superuser records payment to apply the plan. Drafting pauses when the allowance runs out or the covered period ends. Inbox processing and existing replies remain available.</p>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="pilot-title">
+      <div class="wrap closing">
+        <div>
+          <h2 id="pilot-title">Try OpenCase-AI</h2>
+          <p class="intro">Open your workspace to connect a mailbox and review your first conversation.</p>
+        </div>
+        <a class="button" href="./">Open workspace</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>OpenCase-AI</span>
+    <a class="secondary" href="#main">Back to top ↑</a>
+  </footer>
 </body>
 </html>
